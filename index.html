@@ -3,52 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نوفا بايت قيمز استديو — Dodge & Collect</title>
+  <title>نوفا بايت قيمز استديو | Nova Byte Games Studio</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      margin: 0;
-      padding: 40px 20px;
-      line-height: 1.7;
+      min-height: 100vh;
+      background-color: #0b1320;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.75;
     }
-    .box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #1e293b;
-      border-radius: 12px;
-      padding: 32px;
-      border: 1px solid #334155;
+    .card {
+      width: 100%;
+      max-width: 780px;
+      background-color: #162233;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
     }
     h1 {
-      margin-top: 0;
-      color: #38bdf8;
+      color: #29b6f6;
+      font-size: 2rem;
+      font-weight: 700;
     }
-    .support {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid #334155;
-      color: #cbd5e1;
+    .lang-btn {
+      background-color: #1f334d;
+      color: #e2e8f0;
+      border: 1px solid rgba(41, 182, 246, 0.45);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .lang-btn:hover {
+      background-color: #264163;
+      transform: translateY(-1px);
+    }
+    p {
+      color: #e2e8f0;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+    .game-name {
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin: 24px 0;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 1.02rem;
+    }
+    .contact-label {
+      font-weight: 700;
+      color: #f8fafc;
     }
     a {
-      color: #38bdf8;
+      color: #4fc3f7;
+      text-decoration: none;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+      .card { padding: 26px 20px; }
+      h1 { font-size: 1.55rem; }
+      p { font-size: 0.98rem; }
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>نوفا بايت قيمز استديو</h1>
-    <p>
-      مرحباً بكم في الصفحة الرسمية لاستوديو ألعاب الموبايل <strong>نوفا بايت قيمز استديو</strong>، والمطور للعبة الأركيد <strong>Dodge &amp; Collect</strong>.
+  <main class="card">
+    <div class="top-bar">
+      <h1 id="studio-title">نوفا بايت قيمز استديو</h1>
+      <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleLanguage()">English</button>
+    </div>
+
+    <p id="desc-1">
+      مرحباً بكم في الصفحة الرسمية لاستوديو ألعاب الموبايل <strong>نوفا بايت قيمز استديو</strong>، والمطور للعبة الأركيد <span class="game-name">Dodge &amp; Collect</span>.
     </p>
-    <p>
+
+    <p id="desc-2">
       نعمل على تطوير تجارب لعب ممتعة وسريعة مع دعم الواجهات ثنائية اللغة والمكافآت داخل اللعبة.
     </p>
-    <div class="support">
-      <strong>الدعم والتواصل:</strong>
+
+    <hr />
+
+    <div class="contact-row">
+      <span class="contact-label" id="contact-label">الدعم والتواصل:</span>
       <a href="mailto:novabyte.games.studio@gmail.com">novabyte.games.studio@gmail.com</a>
     </div>
-  </div>
+  </main>
+
+  <script>
+    const translations = {
+      ar: {
+        htmlLang: "ar",
+        dir: "rtl",
+        title: "نوفا بايت قيمز استديو | Nova Byte Games Studio",
+        btnText: "English",
+        studioTitle: "نوفا بايت قيمز استديو",
+        desc1: 'مرحباً بكم في الصفحة الرسمية لاستوديو ألعاب الموبايل <strong>نوفا بايت قيمز استديو</strong>، والمطور للعبة الأركيد <span class="game-name">Dodge &amp; Collect</span>.',
+        desc2: "نعمل على تطوير تجارب لعب ممتعة وسريعة مع دعم الواجهات ثنائية اللغة والمكافآت داخل اللعبة.",
+        contactLabel: "الدعم والتواصل:"
+      },
+      en: {
+        htmlLang: "en",
+        dir: "ltr",
+        title: "Nova Byte Games Studio | نوفا بايت قيمز استديو",
+        btnText: "العربية",
+        studioTitle: "Nova Byte Games Studio",
+        desc1: 'Welcome to the official page of mobile game studio <strong>Nova Byte Games Studio</strong>, creator of the arcade game <span class="game-name">Dodge &amp; Collect</span>.',
+        desc2: "We craft fun, fast-paced gaming experiences featuring bilingual interfaces and in-game rewards.",
+        contactLabel: "Support & Contact:"
+      }
+    };
+
+    let currentLang = "ar";
+
+    function toggleLanguage() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      const t = translations[currentLang];
+
+      document.documentElement.lang = t.htmlLang;
+      document.documentElement.dir = t.dir;
+      document.title = t.title;
+      document.getElementById("lang-toggle").textContent = t.btnText;
+      document.getElementById("studio-title").textContent = t.studioTitle;
+      document.getElementById("desc-1").innerHTML = t.desc1;
+      document.getElementById("desc-2").textContent = t.desc2;
+      document.getElementById("contact-label").textContent = t.contactLabel;
+    }
+  </script>
 </body>
 </html>
